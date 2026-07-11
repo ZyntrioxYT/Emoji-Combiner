@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emoji Combiner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f0f13;
+      color: #e8e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .combiner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .slot label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+    }
+
+    .emoji-input {
+      width: 90px;
+      height: 90px;
+      font-size: 2.5rem;
+      text-align: center;
+      background: #1c1c26;
+      border: 2px solid #2e2e40;
+      border-radius: 16px;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      line-height: 90px;
+      user-select: none;
+    }
+
+    .emoji-input:hover { border-color: #5555cc; }
+    .emoji-input.active  { border-color: #7777ff; }
+
+    .plus {
+      font-size: 1.8rem;
+      color: #555;
+      line-height: 1;
+      padding-bottom: 1.5rem;
+    }
+
+    .equals {
+      font-size: 1.5rem;
+      color: #555;
+      padding-bottom: 1.5rem;
+    }
+
+    .result-box {
+      width: 90px;
+      height: 90px;
+      font-size: 2.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #1c1c30, #252540);
+      border: 2px solid #3a3a60;
+      border-radius: 16px;
+      line-height: 90px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+      position: relative;
+    }
+
+    .result-box:hover { border-color: #7777ff; transform: scale(1.04); }
+    .result-box.copied::after {
+      content: "Copied!";
+      position: absolute;
+      bottom: -1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      color: #7777ff;
+      white-space: nowrap;
+    }
+
+    .combos {
+      width: 100%;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .combos h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+
+    .combo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .combo-pill {
+      background: #1c1c26;
+      border: 1px solid #2e2e40;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+      display: flex;
+      gap: 0.15rem;
+      align-items: center;
+    }
+
+    .combo-pill:hover {
+      background: #25253a;
+      border-color: #5555cc;
+    }
+
+    .picker-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .picker-overlay.open { display: flex; }
+
+    .picker {
+      background: #1a1a24;
+      border: 1px solid #2e2e40;
+      border-radius: 20px;
+      padding: 1.25rem;
+      width: min(400px, 94vw);
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .picker-header span { font-size: 0.85rem; color: #888; }
+
+    .picker-close {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+    }
+
+    .picker-search {
+      background: #111118;
+      border: 1px solid #2e2e40;
+      border-radius: 10px;
+      color: inherit;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    .picker-search:focus { outline: none; border-color: #5555cc; }
+
+    .picker-categories {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: #111118;
+      border: 1px solid #2e2e40;
+      border-radius: 8px;
+      color: #aaa;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .cat-btn:hover, .cat-btn.active { background: #25253a; border-color: #5555cc; color: #fff; }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 44px);
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .picker-emoji {
+      width: 44px;
+      height: 44px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .picker-emoji:hover { background: #25253a; }
+
+    .history {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .history h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+
+    .history-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .history-item {
+      background: #1c1c26;
+      border: 1px solid #2e2e40;
+      border-radius: 10px;
+      padding: 0.4rem 0.6rem;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background 0.12s;
+      display: flex;
+      align-items: center;
+      gap: 0.1rem;
+    }
+
+    .history-item:hover { background: #25253a; }
+  </style>
+</head>
+<body>
+
+<h1>Emoji Combiner</h1>
+<p class="subtitle">Pick two emojis and smash them together</p>
+
+<div class="combiner">
+  <div class="slot">
+    <label>First</label>
+    <div class="emoji-input" id="slot1" tabindex="0">😀</div>
+  </div>
+
+  <div class="plus">+</div>
+
+  <div class="slot">
+    <label>Second</label>
+    <div class="emoji-input" id="slot2" tabindex="0">🌟</div>
+  </div>
+
+  <div class="equals">=</div>
+
+  <div class="slot">
+    <label>Result</label>
+    <div class="result-box" id="result" title="Click to copy">😀🌟</div>
+  </div>
+</div>
+
+<div class="combos" id="combos-section">
+  <h2>Suggested Combos</h2>
+  <div class="combo-grid" id="combo-grid"></div>
+</div>
+
+<div class="history" id="history-section" style="display:none">
+  <h2>Recent Combinations</h2>
+  <div class="history-grid" id="history-grid"></div>
+</div>
+
+<!-- Emoji Picker Overlay -->
+<div class="picker-overlay" id="picker-overlay">
+  <div class="picker">
+    <div class="picker-header">
+      <span id="picker-label">Choose emoji</span>
+      <button class="picker-close" id="picker-close">✕</button>
+    </div>
+    <input class="picker-search" id="picker-search" placeholder="Search emojis…" autocomplete="off" />
+    <div class="picker-categories" id="picker-categories"></div>
+    <div class="picker-grid" id="picker-grid"></div>
+  </div>
+</div>
+
+<script>
+  const EMOJI_DATA = {
+    "Smileys": ["😀","😁","😂","🤣","😃","😄","😅","😆","😉","😊","😋","😎","😍","🥰","😘","😗","😙","😚","🙂","🤗","🤩","🤔","🤨","😐","😑","😶","🙄","😏","😣","😥","😮","🤐","😯","😪","😫","🥱","😴","😌","😛","😜","😝","🤤","😒","😓","😔","😕","🙃","🤑","😲","☹️","🙁","😖","😞","😟","😤","😢","😭","😦","😧","😨","😩","🤯","😬","😰","😱","🥵","🥶","😳","🤪","😵","🤠","🥳","🤡","🤥","🤫","🤭","🧐","🤓"],
+    "Animals": ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🙈","🙉","🙊","🐔","🐧","🐦","🐤","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🐛","🦋","🐌","🐞","🐜","🦟","🦗","🕷️","🦂","🐢","🦎","🐍","🦕","🦖","🦑","🐙","🦐","🦀","🐡","🐠","🐟","🐬","🐳","🦈","🐊","🐅","🐆","🦓","🦍","🐘","🦏","🦛","🦒","🦘","🐃","🐂","🐄","🐎","🐖","🐏","🦙","🐐","🦌","🐕","🐩","🦮","🐈","🐓","🦃","🦚","🦜","🐇","🦝","🦨","🦡","🦫","🦦","🦥","🐁","🐀","🐿️","🦔"],
+    "Food": ["🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🍆","🥑","🥦","🥬","🥒","🌶️","🌽","🥕","🧄","🧅","🥔","🍠","🥐","🍞","🥖","🥨","🧀","🥚","🍳","🧈","🥞","🧇","🥓","🥩","🍗","🍖","🌭","🍔","🍟","🍕","🌮","🌯","🧆","🥚","🍜","🍝","🍛","🍣","🍱","🥟","🍤","🍙","🍚","🍘","🍥","🥮","🍢","🧁","🍰","🎂","🍮","🍭","🍬","🍫","🍿","🍩","🍪","🌰","🥜","🍯","🧃","🥤","🍵","☕","🍺","🍻","🥂","🍷","🥃","🍸","🍹"],
+    "Nature": ["🌸","🌺","🌻","🌹","🌷","💐","🌱","🌿","☘️","🍀","🎋","🍃","🍂","🍁","🍄","🌾","💧","🌊","🔥","🌈","⚡","❄️","🌙","☀️","🌤️","⛅","🌦️","🌧️","⛈️","🌩️","🌨️","🌪️","🌫️","🌬️","🌀","🌈","☂️","⛱️","⚡","🌋","🏔️","⛰️","🗻","🌁","🏝️","🏜️","🏕️","🌄","🌅","🌃","🌆","🌇","🌉","🌌","🌠"],
+    "Activities": ["⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🎱","🏓","🏸","🥊","🥋","🎯","🎳","🏒","🏑","🏏","⛳","🏹","🎣","🏊","🏄","🚣","🏋️","🚴","🏇","🤸","🤺","⛷️","🏂","🏌️","🏄","🚵","🎿","🛷","🥌","🛹","🎪","🎭","🎨","🎬","🎤","🎧","🎼","🎹","🥁","🎷","🎺","🎸","🎮","🕹️","🎲","♟️","🎭","🃏","🀄","🎴"],
+    "Objects": ["💡","🔦","🕯️","💰","💳","💎","⚖️","🔧","🔨","⚙️","🔩","🧲","🔫","💣","🔪","🗡️","🛡️","🚪","📱","💻","🖥️","⌨️","🖱️","🖨️","📷","📸","📹","🎥","📡","📺","📻","🧭","⏰","⌚","📡","🔋","🔌","💡","🔦","🕯️","🪔","🧱","🪑","🚽","🪒","🧴","🧹","🧺","🧻","🪣","🧼","🪥","🧽","🛒","🚪","🛏️","🪞","🪟","🚿","🛁","🪤","🧸","🛍️","🎁","🎀","🎊","🎉","🎈","🎏","🎎","🎑"],
+    "Symbols": ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","☮️","✝️","☪️","🕉️","☯️","☦️","🛐","⛎","♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","🔯","🔱","⚜️","🔰","✅","❌","❎","⭕","🚫","💯","‼️","⁉️","❓","❔","❕","❗","🔅","🔆","💤","🔕","🔇","📵","🔞","⛔","🚳","🚭","🚯","🚱","🚷","📴","🔐","🔒","🔓","🔝","🔛","🔜","🔚","⏫","⏬","⏩","⏪","⏭️","⏮️","🔀","🔁","🔂","▶️","⏸️","⏹️","⏺️","🔊","📢","📣","🔔","🛎️","🎵","🎶","🎼","🎙️"],
+  };
+
+  const COMBOS = [
+    ["😀","🔥"],["🌊","🌙"],["🌸","🦋"],["🍕","😍"],["🤖","💀"],["🦁","👑"],
+    ["🐉","🔥"],["🌈","☀️"],["🍉","😎"],["🐸","☕"],["🦊","🌙"],["🐧","❄️"],
+    ["🦄","✨"],["🐙","🌊"],["🦅","⛰️"],["🐻","🍯"],["🌺","💧"],["🧠","💡"],
+  ];
+
+  let activeSlot = null;
+
+  const slot1El   = document.getElementById("slot1");
+  const slot2El   = document.getElementById("slot2");
+  const resultEl  = document.getElementById("result");
+  const overlay   = document.getElementById("picker-overlay");
+  const pickerGrid = document.getElementById("picker-grid");
+  const searchEl  = document.getElementById("picker-search");
+  const catsEl    = document.getElementById("picker-categories");
+  const labelEl   = document.getElementById("picker-label");
+
+  let currentCat = "All";
+  let history = JSON.parse(localStorage.getItem("emojiHistory") || "[]");
+
+  function updateResult() {
+    const combined = slot1El.textContent + slot2El.textContent;
+    resultEl.textContent = combined;
+    addToHistory(combined);
+    renderHistory();
+  }
+
+  function openPicker(slot) {
+    activeSlot = slot;
+    labelEl.textContent = slot === 1 ? "Choose first emoji" : "Choose second emoji";
+    searchEl.value = "";
+    currentCat = "All";
+    renderCategories();
+    renderPickerGrid("");
+    overlay.classList.add("open");
+    searchEl.focus();
+  }
+
+  function closePicker() {
+    overlay.classList.remove("open");
+    activeSlot = null;
+  }
+
+  function pickEmoji(emoji) {
+    if (activeSlot === 1) slot1El.textContent = emoji;
+    else                  slot2El.textContent = emoji;
+    updateResult();
+    closePicker();
+  }
+
+  function renderCategories() {
+    const cats = ["All", ...Object.keys(EMOJI_DATA)];
+    catsEl.innerHTML = cats.map(c =>
+      `<button class="cat-btn${c === currentCat ? " active" : ""}" data-cat="${c}">${c}</button>`
+    ).join("");
+  }
+
+  function renderPickerGrid(filter) {
+    let emojis = currentCat === "All"
+      ? Object.values(EMOJI_DATA).flat()
+      : EMOJI_DATA[currentCat] || [];
+    if (filter) emojis = emojis.filter(e => e.includes(filter));
+    pickerGrid.innerHTML = emojis
+      .map(e => `<div class="picker-emoji" data-emoji="${e}">${e}</div>`)
+      .join("");
+  }
+
+  function addToHistory(combo) {
+    if (history[0] === combo) return;
+    history = [combo, ...history.filter(c => c !== combo)].slice(0, 20);
+    localStorage.setItem("emojiHistory", JSON.stringify(history));
+  }
+
+  function renderHistory() {
+    const sec = document.getElementById("history-section");
+    const grid = document.getElementById("history-grid");
+    if (!history.length) { sec.style.display = "none"; return; }
+    sec.style.display = "block";
+    grid.innerHTML = history.map(c =>
+      `<div class="history-item" title="Click to copy" data-combo="${c}">${c}</div>`
+    ).join("");
+  }
+
+  // Suggested combos
+  document.getElementById("combo-grid").innerHTML = COMBOS.map(([a,b]) =>
+    `<div class="combo-pill" data-a="${a}" data-b="${b}">${a}${b}</div>`
+  ).join("");
+
+  // Events
+  slot1El.addEventListener("click", () => openPicker(1));
+  slot2El.addEventListener("click", () => openPicker(2));
+  slot1El.addEventListener("keydown", e => e.key === "Enter" && openPicker(1));
+  slot2El.addEventListener("keydown", e => e.key === "Enter" && openPicker(2));
+
+  document.getElementById("picker-close").addEventListener("click", closePicker);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closePicker(); });
+
+  pickerGrid.addEventListener("click", e => {
+    const emoji = e.target.closest(".picker-emoji")?.dataset.emoji;
+    if (emoji) pickEmoji(emoji);
+  });
+
+  searchEl.addEventListener("input", e => renderPickerGrid(e.target.value));
+
+  catsEl.addEventListener("click", e => {
+    const btn = e.target.closest(".cat-btn");
+    if (!btn) return;
+    currentCat = btn.dataset.cat;
+    renderCategories();
+    renderPickerGrid(searchEl.value);
+  });
+
+  resultEl.addEventListener("click", () => {
+    navigator.clipboard.writeText(resultEl.textContent).then(() => {
+      resultEl.classList.add("copied");
+      setTimeout(() => resultEl.classList.remove("copied"), 1500);
+    });
+  });
+
+  document.getElementById("combo-grid").addEventListener("click", e => {
+    const pill = e.target.closest(".combo-pill");
+    if (!pill) return;
+    slot1El.textContent = pill.dataset.a;
+    slot2El.textContent = pill.dataset.b;
+    updateResult();
+  });
+
+  document.getElementById("history-grid").addEventListener("click", e => {
+    const item = e.target.closest(".history-item");
+    if (!item) return;
+    navigator.clipboard.writeText(item.dataset.combo);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closePicker();
+  });
+
+  renderHistory();
+</script>
+</body>
+</html>
