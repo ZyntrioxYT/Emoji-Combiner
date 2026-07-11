@@ -12,17 +12,19 @@
       --border: #2e2e40;
       --border2: #3a3a60;
       --text: #e8e8f0;
-      --muted: #888;
+      --muted: #777;
       --accent: #7777ff;
       --accent-dim: #5555cc;
       --badge-bg: #1a1a30;
       --result-grad: linear-gradient(135deg, #1c1c30, #252540);
+      --slot-hint: #444460;
+      --sheet-bg: #16161f;
     }
     :root[data-theme="light"] {
-      --bg: #f4f4f8;
+      --bg: #f0f0f8;
       --surface: #ffffff;
-      --surface2: #eeeef6;
-      --border: #d4d4e8;
+      --surface2: #eaeaf6;
+      --border: #d0d0e8;
       --border2: #b8b8d8;
       --text: #1a1a2e;
       --muted: #666;
@@ -30,28 +32,31 @@
       --accent-dim: #4444aa;
       --badge-bg: #eeeeff;
       --result-grad: linear-gradient(135deg, #eeeeff, #f0f0ff);
+      --slot-hint: #c8c8e8;
+      --sheet-bg: #f8f8ff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: system-ui, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 2rem 1rem;
+      padding: 1.5rem 1rem 6rem;
       transition: background 0.2s, color 0.2s;
     }
 
+    /* ── Top bar ── */
     .top-bar {
       width: 100%;
       max-width: 560px;
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .theme-btn {
@@ -60,78 +65,138 @@
       border-radius: 999px;
       color: var(--text);
       cursor: pointer;
-      font-size: 0.8rem;
-      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.8rem;
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       transition: background 0.15s, border-color 0.15s;
     }
     .theme-btn:hover { background: var(--surface2); border-color: var(--accent-dim); }
-    .theme-btn .icon { font-size: 1rem; }
 
-    h1 { font-size: 2rem; margin-bottom: 0.25rem; letter-spacing: -0.5px; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2.5rem; }
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      letter-spacing: -0.5px;
+    }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
 
+    /* ── Combiner row ── */
     .combiner {
       display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.75rem;
       justify-content: center;
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
+      width: 100%;
+      max-width: 480px;
     }
 
-    .slot { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-    .slot label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+    .slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      flex: 1;
+      max-width: 130px;
+    }
 
-    .emoji-input {
-      width: 90px; height: 90px;
-      font-size: 2.5rem; text-align: center;
+    .emoji-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 120px;
       background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      color: var(--text);
-      cursor: pointer; transition: border-color 0.15s;
-      line-height: 90px; user-select: none;
+      border: 2px dashed var(--slot-hint);
+      border-radius: 22px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
-    .emoji-input:hover { border-color: var(--accent-dim); }
+    .emoji-btn:hover, .emoji-btn:focus-visible {
+      border-color: var(--accent);
+      border-style: solid;
+      background: var(--surface2);
+      transform: scale(1.03);
+      outline: none;
+    }
+    .emoji-btn:active { transform: scale(0.96); }
 
-    .plus, .equals { font-size: 1.8rem; color: var(--muted); padding-bottom: 1.5rem; }
-    .equals { font-size: 1.5rem; }
+    .emoji-btn .emoji-display {
+      font-size: 3rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .emoji-btn .tap-hint {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+    }
+    .edit-icon {
+      position: absolute;
+      top: 6px; right: 8px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      opacity: 0.7;
+    }
 
-    .result-area { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+    .operator {
+      font-size: 1.6rem;
+      color: var(--muted);
+      margin-top: 38px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Result slot */
+    .result-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 130px;
+    }
 
     .result-box {
-      width: 110px; height: 110px;
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 120px;
       background: var(--result-grad);
       border: 2px solid var(--border2);
-      border-radius: 16px;
-      cursor: pointer; transition: transform 0.1s, border-color 0.15s;
-      display: flex; align-items: center; justify-content: center;
-      position: relative; overflow: visible;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible;
+      -webkit-tap-highlight-color: transparent;
     }
     .result-box:hover { border-color: var(--accent); transform: scale(1.04); }
-    .result-box.copied::after {
-      content: "Copied!";
-      position: absolute; bottom: -1.6rem; left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem; color: var(--accent); white-space: nowrap;
-    }
+    .result-box:active { transform: scale(0.96); }
 
-    .result-box img { width: 80px; height: 80px; object-fit: contain; }
-    .result-box .fallback-emoji { font-size: 2rem; }
+    .result-box img { width: 72%; height: 72%; object-fit: contain; }
+    .result-box .fallback-emoji { font-size: 1.9rem; }
 
-    .kitchen-badge {
-      font-size: 0.65rem; color: var(--accent);
-      background: var(--badge-bg); border: 1px solid var(--border2);
-      border-radius: 999px; padding: 0.15rem 0.5rem;
-      display: none;
+    .copy-hint {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
     }
-    .kitchen-badge.visible { display: inline-block; }
+    .copy-hint.flash { color: var(--accent); }
 
     .loading-spinner {
-      width: 30px; height: 30px;
+      width: 28px; height: 28px;
       border: 3px solid var(--border); border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
@@ -140,157 +205,258 @@
     .loading-spinner.visible { display: block; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .combos, .history { width: 100%; max-width: 560px; margin-bottom: 2rem; }
-    .combos h2, .history h2 {
-      font-size: 0.8rem; text-transform: uppercase;
-      letter-spacing: 1px; color: var(--muted); margin-bottom: 0.75rem;
+    .kitchen-badge {
+      font-size: 0.62rem; color: var(--accent);
+      background: var(--badge-bg); border: 1px solid var(--border2);
+      border-radius: 999px; padding: 0.12rem 0.5rem;
+      display: none;
+    }
+    .kitchen-badge.visible { display: inline-block; }
+
+    /* ── Section ── */
+    .section {
+      width: 100%;
+      max-width: 480px;
+      margin-bottom: 1.75rem;
+    }
+    .section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
     }
 
-    .combo-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
+    /* ── Combo pills ── */
+    .combo-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .combo-pill {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 0.35rem 0.75rem;
-      font-size: 1.1rem; cursor: pointer;
-      transition: background 0.12s, border-color 0.12s;
+      border-radius: 999px; padding: 0.3rem 0.7rem;
+      font-size: 1.15rem; cursor: pointer;
+      transition: background 0.1s, border-color 0.1s;
+      -webkit-tap-highlight-color: transparent;
     }
     .combo-pill:hover { background: var(--surface2); border-color: var(--accent-dim); }
+    .combo-pill:active { transform: scale(0.94); }
 
-    /* Picker */
-    .picker-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.55); z-index: 100;
-      align-items: center; justify-content: center;
-    }
-    .picker-overlay.open { display: flex; }
-
-    .picker {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 1.25rem;
-      width: min(400px, 94vw); max-height: 80vh;
-      display: flex; flex-direction: column; gap: 0.75rem;
-    }
-
-    .picker-header { display: flex; align-items: center; justify-content: space-between; }
-    .picker-header span { font-size: 0.85rem; color: var(--muted); }
-    .picker-close {
-      background: none; border: none; color: var(--muted);
-      font-size: 1.2rem; cursor: pointer; padding: 0.25rem;
-    }
-
-    .picker-search {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 10px; color: var(--text);
-      padding: 0.5rem 0.75rem; font-size: 0.9rem; width: 100%;
-    }
-    .picker-search:focus { outline: none; border-color: var(--accent-dim); }
-
-    .picker-categories { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-    .cat-btn {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 8px; color: var(--muted); font-size: 0.75rem;
-      padding: 0.25rem 0.6rem; cursor: pointer; transition: background 0.1s;
-    }
-    .cat-btn:hover, .cat-btn.active { background: var(--surface2); border-color: var(--accent-dim); color: var(--text); }
-
-    .picker-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, 44px);
-      gap: 4px; overflow-y: auto; flex: 1;
-    }
-    .picker-emoji {
-      width: 44px; height: 44px; font-size: 1.5rem;
-      display: flex; align-items: center; justify-content: center;
-      border-radius: 10px; cursor: pointer; transition: background 0.1s;
-    }
-    .picker-emoji:hover { background: var(--surface2); }
-
-    .history-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    /* ── History ── */
+    .history-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .history-item {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 0.4rem 0.6rem;
-      font-size: 1.3rem; cursor: pointer; transition: background 0.12s;
+      border-radius: 10px; padding: 0.35rem 0.55rem;
+      font-size: 1.2rem; cursor: pointer; transition: background 0.1s;
     }
     .history-item:hover { background: var(--surface2); }
 
-    .status-bar { font-size: 0.75rem; color: var(--muted); margin-bottom: 1rem; min-height: 1em; }
+    /* ── Picker bottom sheet (mobile) / modal (desktop) ── */
+    .picker-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+    }
+    .picker-overlay.open { display: block; }
+
+    .picker-sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--sheet-bg);
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 0 1rem 2rem;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+      z-index: 201;
+    }
+    .picker-overlay.open .picker-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 36px; height: 4px;
+      background: var(--border2);
+      border-radius: 2px;
+      margin: 10px auto 2px;
+      flex-shrink: 0;
+    }
+
+    .picker-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .picker-header-label { font-size: 0.95rem; font-weight: 600; }
+    .picker-close {
+      background: var(--surface2); border: none; color: var(--text);
+      width: 28px; height: 28px; border-radius: 50%;
+      font-size: 0.8rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .picker-search {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; color: var(--text);
+      padding: 0.55rem 0.85rem; font-size: 1rem; width: 100%;
+      flex-shrink: 0;
+    }
+    .picker-search:focus { outline: none; border-color: var(--accent-dim); }
+
+    .picker-cats {
+      display: flex; gap: 0.35rem; overflow-x: auto;
+      scrollbar-width: none; flex-shrink: 0;
+      padding-bottom: 2px;
+    }
+    .picker-cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; color: var(--muted); font-size: 0.72rem;
+      padding: 0.25rem 0.7rem; cursor: pointer; white-space: nowrap;
+      transition: background 0.1s; flex-shrink: 0;
+    }
+    .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .cat-btn:not(.active):hover { background: var(--surface2); border-color: var(--accent-dim); color: var(--text); }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+      gap: 2px;
+      overflow-y: auto;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+    }
+    .picker-emoji {
+      aspect-ratio: 1;
+      font-size: 1.65rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px; cursor: pointer;
+      transition: background 0.08s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .picker-emoji:hover, .picker-emoji:active { background: var(--surface2); }
+
+    /* Desktop override: centered modal */
+    @media (min-width: 600px) {
+      body { padding-bottom: 2rem; }
+
+      .picker-overlay {
+        display: none;
+        align-items: center; justify-content: center;
+      }
+      .picker-overlay.open { display: flex; }
+
+      .picker-sheet {
+        position: static;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 1.25rem;
+        width: min(420px, 94vw);
+        max-height: 78vh;
+        transform: none !important;
+        transition: none;
+      }
+      .sheet-handle { display: none; }
+
+      .combiner { gap: 1rem; }
+      .operator { margin-top: 44px; }
+    }
+
+    .status-bar {
+      font-size: 0.72rem; color: var(--muted);
+      margin-bottom: 0.5rem; min-height: 1em;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
 
 <div class="top-bar">
   <button class="theme-btn" id="theme-btn">
-    <span class="icon" id="theme-icon">☀️</span>
+    <span id="theme-icon">☀️</span>
     <span id="theme-label">Light mode</span>
   </button>
 </div>
 
 <h1>Emoji Combiner</h1>
-<p class="subtitle">Powered by Emoji Kitchen — real AI-generated mashups</p>
+<p class="subtitle">Tap an emoji to pick your own, or try a suggestion below</p>
 <p class="status-bar" id="status-bar"></p>
 
 <div class="combiner">
+  <!-- Slot 1 -->
   <div class="slot">
-    <label>First</label>
-    <div class="emoji-input" id="slot1" tabindex="0">😀</div>
+    <button class="emoji-btn" id="slot1" tabindex="0" aria-label="Choose first emoji">
+      <span class="edit-icon">✏️</span>
+      <span class="emoji-display">😀</span>
+      <span class="tap-hint">Tap to change</span>
+    </button>
   </div>
-  <div class="plus">+</div>
+
+  <div class="operator">+</div>
+
+  <!-- Slot 2 -->
   <div class="slot">
-    <label>Second</label>
-    <div class="emoji-input" id="slot2" tabindex="0">🔥</div>
+    <button class="emoji-btn" id="slot2" tabindex="0" aria-label="Choose second emoji">
+      <span class="edit-icon">✏️</span>
+      <span class="emoji-display">🔥</span>
+      <span class="tap-hint">Tap to change</span>
+    </button>
   </div>
-  <div class="equals">=</div>
-  <div class="slot">
-    <label>Result</label>
-    <div class="result-area">
-      <div class="result-box" id="result" title="Click to copy">
-        <div class="loading-spinner" id="spinner"></div>
-        <img id="kitchen-img" src="" alt="" style="display:none" />
-        <span class="fallback-emoji" id="fallback-emoji" style="display:none"></span>
-      </div>
-      <span class="kitchen-badge" id="kitchen-badge">✨ Emoji Kitchen</span>
+
+  <div class="operator">=</div>
+
+  <!-- Result -->
+  <div class="result-slot">
+    <div class="result-box" id="result" tabindex="0" role="button" aria-label="Copy result">
+      <div class="loading-spinner" id="spinner"></div>
+      <img id="kitchen-img" src="" alt="" style="display:none" />
+      <span class="fallback-emoji" id="fallback-emoji" style="display:none"></span>
     </div>
+    <span class="kitchen-badge" id="kitchen-badge">✨ Kitchen</span>
+    <span class="copy-hint" id="copy-hint">Tap to copy</span>
   </div>
 </div>
 
-<div class="combos">
-  <h2>Suggested Combos</h2>
+<div class="section">
+  <div class="section-title">Suggested combos</div>
   <div class="combo-grid" id="combo-grid"></div>
 </div>
 
-<div class="history" id="history-section" style="display:none">
-  <h2>Recent Combinations</h2>
+<div class="section" id="history-section" style="display:none">
+  <div class="section-title">Recent</div>
   <div class="history-grid" id="history-grid"></div>
 </div>
 
+<!-- Picker sheet / modal -->
 <div class="picker-overlay" id="picker-overlay">
-  <div class="picker">
+  <div class="picker-sheet" id="picker-sheet">
+    <div class="sheet-handle"></div>
     <div class="picker-header">
-      <span id="picker-label">Choose emoji</span>
-      <button class="picker-close" id="picker-close">✕</button>
+      <span class="picker-header-label" id="picker-label">Choose emoji</span>
+      <button class="picker-close" id="picker-close" aria-label="Close">✕</button>
     </div>
-    <input class="picker-search" id="picker-search" placeholder="Search emojis…" autocomplete="off" />
-    <div class="picker-categories" id="picker-categories"></div>
+    <input class="picker-search" id="picker-search" placeholder="Search…" autocomplete="off" />
+    <div class="picker-cats" id="picker-cats"></div>
     <div class="picker-grid" id="picker-grid"></div>
   </div>
 </div>
 
 <script>
-  // Only emojis supported by Emoji Kitchen
   const EMOJI_DATA = {
-    "Faces": ["🪄","😀","😃","😄","😁","😆","😅","😂","🤣","😭","😉","😗","😙","😚","😘","🥰","😍","🤩","🥳","🙃","🙂","🥲","🥹","😋","😛","😝","😜","🤪","😇","😊","☺️","😏","😌","😔","😑","😐","😶","🫡","🤔","🤫","🫢","🤭","🥱","🤗","🫣","😱","🤨","🧐","😒","🙄","😤","😠","😡","🤬","🥺","😟","😥","😢","☹️","🙁","🫤","😕","🤐","😰","😨","😧","😦","😮","😯","😲","😳","🤯","😬","😓","😞","😖","😣","😩","😫","😵","🫥","😴","😪","🤤","🌜","🌚","🌝","🌞","🫠","🥴","🥵","🥶","🤢","🤮","🤧","🤒","🤕","😷","🤠","🤑","😎","🤓","🥸","🤥","🤡"],
-    "Fantasy": ["👻","💩","👽","👾","🤖","👹","👺","🎃","😈","👿","🙈","🐵"],
-    "Hearts": ["🔥","💫","⭐","🌟","💥","💯","🫧","🎊","🩷","❤️","🧡","💛","💚","🩵","💙","💜","🤎","🩶","🖤","🤍","♥️","💘","💝","💖","💗","💓","💞","💕","💌","❣️","💔","💋"],
-    "Body": ["🫂","🗣️","👣","🧠","🫀","🫁","🩸","🦠","🦷","🦴","💀","👀","👁️","🫦","👍","👊","💪","🙌","🙏","🫵","🤷","🪂"],
-    "Nature": ["💐","🌹","🥀","🌺","🌷","🌸","🪷","💮","🏵️","🪻","🌻","🌼","🍂","🍁","🍄","🌾","🌱","🌿","🍃","🍀","🪴","🌵","🌴","🌳","🌲","🪹","⛰️","🏔️","🪵","🪨","⛄","🌊","🌬️","🌀","🌪️","🌋","🏞️","🏖️","🌄","⛅","☁️","🌧️","🌩️","💧","☂️","⚡","🌈","☄️","🌌","🌍","🪐"],
-    "Animals": ["🦁","🐯","🐱","🐶","🐺","🐻","🐨","🐼","🐭","🐰","🦊","🦝","🐮","🐷","🦄","🐉","🐢","🐍","🐸","🐩","🐎","🐐","🦌","🦙","🦥","🦔","🦇","🦉","🐦","🐔","🦚","🪿","🕊️","🦩","🦨","🐧","🦈","🐳","🐟","🦞","🦀","🐙","🦪","🪸","🦂","🕷️","🐚","🐌","🦗","🪲","🪳","🐝","🐞","🦋","🐾"],
-    "Food": ["🍓","🍒","🍎","🍉","🍊","🥭","🍍","🍌","🍋","🍈","🍐","🥝","🫒","🫐","🍇","🥥","🍅","🌶️","🥕","🍠","🧅","🌽","🥦","🥒","🥬","🫑","🥑","🧄","🥔","🫘","🌰","🥜","🍞","🫓","🥐","🥯","🧇","🥞","🍳","🧀","🥓","🥩","🍗","🍖","🍔","🍕","🌭","🥪","🥨","🍟","🌮","🌯","🧆","🥘","🍝","🥗","🍲","🍛","🍜","🍣","🍤","🍚","🍱","🥟","🍢","🍙","🍘","🧁","🍰","🎂","🍭","🍬","🍫","🍩","🍪","🍯","🧈","🍿","🥤","🧋","🧃","🥛","🍼","🍵","☕","🫖","🥂","🍾","🍷","🍹","🥢","🍽️"],
-    "Places": ["🛑","🚧","🚨","⛽","🛟","⚓","🚦","🛴","🚲","🏍️","🚗","🚚","🚜","🏎️","🚕","🚌","🚂","🛶","🛸","🚀","✈️","🎢","🎡","🎠","🎪","🗼","🗿","🏛️","🏰","🏟️","🏚️","🏠","🏕️","🌇","🏝️","🛣️","🧳","🎈","🎀","🎁","🎆","🪔","🪩"],
+    "Faces":      ["🪄","😀","😃","😄","😁","😆","😅","😂","🤣","😭","😉","😗","😙","😚","😘","🥰","😍","🤩","🥳","🙃","🙂","🥲","🥹","😋","😛","😝","😜","🤪","😇","😊","☺️","😏","😌","😔","😑","😐","😶","🫡","🤔","🤫","🫢","🤭","🥱","🤗","🫣","😱","🤨","🧐","😒","🙄","😤","😠","😡","🤬","🥺","😟","😥","😢","☹️","🙁","🫤","😕","🤐","😰","😨","😧","😦","😮","😯","😲","😳","🤯","😬","😓","😞","😖","😣","😩","😫","😵","🫥","😴","😪","🤤","🌜","🌚","🌝","🌞","🫠","🥴","🥵","🥶","🤢","🤮","🤧","🤒","🤕","😷","🤠","🤑","😎","🤓","🥸","🤥","🤡"],
+    "Fantasy":    ["👻","💩","👽","👾","🤖","👹","👺","🎃","😈","👿","🙈","🐵"],
+    "Hearts":     ["🔥","💫","⭐","🌟","💥","💯","🫧","🎊","🩷","❤️","🧡","💛","💚","🩵","💙","💜","🤎","🩶","🖤","🤍","♥️","💘","💝","💖","💗","💓","💞","💕","💌","❣️","💔","💋"],
+    "Body":       ["🫂","🗣️","👣","🧠","🫀","🫁","🩸","🦠","🦷","🦴","💀","👀","👁️","🫦","👍","👊","💪","🙌","🙏","🫵","🤷","🪂"],
+    "Nature":     ["💐","🌹","🥀","🌺","🌷","🌸","🪷","💮","🏵️","🪻","🌻","🌼","🍂","🍁","🍄","🌾","🌱","🌿","🍃","🍀","🪴","🌵","🌴","🌳","🌲","🪹","⛰️","🏔️","🪵","🪨","⛄","🌊","🌬️","🌀","🌪️","🌋","🏞️","🏖️","🌄","⛅","☁️","🌧️","🌩️","💧","☂️","⚡","🌈","☄️","🌌","🌍","🪐"],
+    "Animals":    ["🦁","🐯","🐱","🐶","🐺","🐻","🐨","🐼","🐭","🐰","🦊","🦝","🐮","🐷","🦄","🐉","🐢","🐍","🐸","🐩","🐎","🐐","🦌","🦙","🦥","🦔","🦇","🦉","🐦","🐔","🦚","🪿","🕊️","🦩","🦨","🐧","🦈","🐳","🐟","🦞","🦀","🐙","🦪","🪸","🦂","🕷️","🐚","🐌","🦗","🪲","🪳","🐝","🐞","🦋","🐾"],
+    "Food":       ["🍓","🍒","🍎","🍉","🍊","🥭","🍍","🍌","🍋","🍈","🍐","🥝","🫒","🫐","🍇","🥥","🍅","🌶️","🥕","🍠","🧅","🌽","🥦","🥒","🥬","🫑","🥑","🧄","🥔","🫘","🌰","🥜","🍞","🫓","🥐","🥯","🧇","🥞","🍳","🧀","🥓","🥩","🍗","🍖","🍔","🍕","🌭","🥪","🥨","🍟","🌮","🌯","🧆","🥘","🍝","🥗","🍲","🍛","🍜","🍣","🍤","🍚","🍱","🥟","🍢","🍙","🍘","🧁","🍰","🎂","🍭","🍬","🍫","🍩","🍪","🍯","🧈","🍿","🥤","🧋","🧃","🥛","🍼","🍵","☕","🫖","🥂","🍾","🍷","🍹","🥢","🍽️"],
+    "Places":     ["🛑","🚧","🚨","⛽","🛟","⚓","🚦","🛴","🚲","🏍️","🚗","🚚","🚜","🏎️","🚕","🚌","🚂","🛶","🛸","🚀","✈️","🎢","🎡","🎠","🎪","🗼","🗿","🏛️","🏰","🏟️","🏚️","🏠","🏕️","🌇","🏝️","🛣️","🧳","🎈","🎀","🎁","🎆","🪔","🪩"],
     "Activities": ["🥇","🥈","🥉","🏆","⚽","⚾","🥎","🏀","🏐","🏈","🏉","🎾","🥅","🏸","🏏","🏑","🏒","🥌","🛷","🎿","⛸️","🛼","🩰","🛹","⛳","🎯","🥏","🪃","🪁","🎣","🥋","🥊","🎱","🏓","🎳","♟️","🪀","🧩","🎮","🎲","🎰","🀄","🃏","📷","🖼️","🎨","🖍️","🧵","🧶","🎹","🎷","🎺","🎸","🪕","🎻","🪘","🥁","🪇","🪈","🪗","🎤","🎧","📺","🎬","🎭","🎟️"],
-    "Objects": ["📱","☎️","🔌","🔋","🪫","💾","💿","💻","💸","⚖️","🛒","🛍️","💡","🧱","🛋️","🧹","🧼","🧺","🧦","👕","👗","🎓","👑","🪭","👜","💍","💎","👠","👟","🧪","🌡️","🩺","🧬","🔬","🧲","🛠️","⚙️","📏","🗑️","✏️","📚","📊","📈","📉","✂️","📰","📦","⌚","🕰️","⌛","⏳","⏰","🔔","📣","🔎","🔮","🧿","🏺","🗝️","🔒"],
-    "Symbols": ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","⛎","❗","❓","⁉️","🆘","♨️","🎶","☢️","☣️","⚠️","♻️","✅","☮️","☯️","♾️","©️","®️","♠️","💬","🗯️"],
+    "Objects":    ["📱","☎️","🔌","🔋","🪫","💾","💿","💻","💸","⚖️","🛒","🛍️","💡","🧱","🛋️","🧹","🧼","🧺","🧦","👕","👗","🎓","👑","🪭","👜","💍","💎","👠","👟","🧪","🌡️","🩺","🧬","🔬","🧲","🛠️","⚙️","📏","🗑️","✏️","📚","📊","📈","📉","✂️","📰","📦","⌚","🕰️","⌛","⏳","⏰","🔔","📣","🔎","🔮","🧿","🏺","🗝️","🔒"],
+    "Symbols":    ["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","⛎","❗","❓","⁉️","🆘","♨️","🎶","☢️","☣️","⚠️","♻️","✅","☮️","☯️","♾️","©️","®️","♠️","💬","🗯️"],
   };
 
-  // Verified Emoji Kitchen combos
   const COMBOS = [
     ["😀","🔥"],["😀","🌈"],["🐱","🔥"],["🔥","💧"],["🍭","😀"],
     ["🫠","🔥"],["👍","🔥"],["😀","💩"],["😀","👻"],["🔥","⭐"],
@@ -299,7 +465,7 @@
     ["🐶","🌈"],["🐸","☕"],
   ];
 
-  // --- Emoji Kitchen lookup ---
+  // --- Emoji Kitchen ---
   let kitchenMeta = null;
 
   function toKitchenKey(emoji) {
@@ -315,13 +481,11 @@
     try {
       const r = await fetch('https://emojikitchen.dev/metadata.json');
       const json = await r.json();
-      // Build flat lookup: "key1|key2" -> gStaticUrl
       kitchenMeta = {};
       for (const [k1, entry] of Object.entries(json.data || {})) {
         for (const [k2, combos] of Object.entries(entry.combinations || {})) {
-          // pick the latest
           const latest = Array.isArray(combos)
-            ? combos.find(c => c.isLatest) || combos[combos.length - 1]
+            ? (combos.find(c => c.isLatest) || combos[combos.length - 1])
             : combos;
           if (latest && latest.gStaticUrl) {
             kitchenMeta[k1 + '|' + k2] = latest.gStaticUrl;
@@ -331,20 +495,19 @@
       }
       setStatus('');
     } catch {
-      setStatus('Emoji Kitchen unavailable — showing text combos');
+      setStatus('Emoji Kitchen unavailable — showing text combinations');
     }
   }
 
   function lookupKitchen(e1, e2) {
     if (!kitchenMeta) return null;
-    const k1 = toKitchenKey(e1), k2 = toKitchenKey(e2);
-    return kitchenMeta[k1 + '|' + k2] || null;
+    return kitchenMeta[toKitchenKey(e1) + '|' + toKitchenKey(e2)] || null;
   }
 
-  // --- UI state ---
+  // --- State ---
   let activeSlot = null;
-  let history = JSON.parse(localStorage.getItem('emojiHistory') || '[]');
   let currentCat = 'All';
+  let history = JSON.parse(localStorage.getItem('emojiHistory') || '[]');
 
   const slot1El    = document.getElementById('slot1');
   const slot2El    = document.getElementById('slot2');
@@ -353,11 +516,19 @@
   const fallbackEl = document.getElementById('fallback-emoji');
   const spinnerEl  = document.getElementById('spinner');
   const badgeEl    = document.getElementById('kitchen-badge');
+  const copyHint   = document.getElementById('copy-hint');
   const overlay    = document.getElementById('picker-overlay');
   const pickerGrid = document.getElementById('picker-grid');
   const searchEl   = document.getElementById('picker-search');
-  const catsEl     = document.getElementById('picker-categories');
+  const catsEl     = document.getElementById('picker-cats');
   const labelEl    = document.getElementById('picker-label');
+
+  function getEmoji(slot) {
+    return slot.querySelector('.emoji-display').textContent;
+  }
+  function setEmoji(slot, emoji) {
+    slot.querySelector('.emoji-display').textContent = emoji;
+  }
 
   function setStatus(msg) { document.getElementById('status-bar').textContent = msg; }
 
@@ -367,7 +538,7 @@
   }
 
   async function updateResult() {
-    const e1 = slot1El.textContent, e2 = slot2El.textContent;
+    const e1 = getEmoji(slot1El), e2 = getEmoji(slot2El);
     showSpinner(true);
     const url = lookupKitchen(e1, e2);
     if (url) {
@@ -389,22 +560,27 @@
 
   function openPicker(slot) {
     activeSlot = slot;
-    labelEl.textContent = slot === 1 ? 'Choose first emoji' : 'Choose second emoji';
+    labelEl.textContent = slot === slot1El ? 'Choose first emoji' : 'Choose second emoji';
     searchEl.value = ''; currentCat = 'All';
-    renderCategories(); renderPickerGrid('');
+    renderCats(); renderPickerGrid('');
     overlay.classList.add('open');
-    searchEl.focus();
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => searchEl.focus(), 300);
   }
 
-  function closePicker() { overlay.classList.remove('open'); activeSlot = null; }
+  function closePicker() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    activeSlot = null;
+  }
 
   function pickEmoji(emoji) {
-    if (activeSlot === 1) slot1El.textContent = emoji;
-    else slot2El.textContent = emoji;
-    closePicker(); updateResult();
+    setEmoji(activeSlot, emoji);
+    closePicker();
+    updateResult();
   }
 
-  function renderCategories() {
+  function renderCats() {
     const cats = ['All', ...Object.keys(EMOJI_DATA)];
     catsEl.innerHTML = cats.map(c =>
       `<button class="cat-btn${c === currentCat ? ' active' : ''}" data-cat="${c}">${c}</button>`
@@ -413,10 +589,7 @@
 
   function renderPickerGrid(filter) {
     let emojis = currentCat === 'All' ? Object.values(EMOJI_DATA).flat() : (EMOJI_DATA[currentCat] || []);
-    if (filter) {
-      const f = filter.toLowerCase();
-      emojis = emojis.filter(e => e.includes(filter));
-    }
+    if (filter) emojis = emojis.filter(e => e.includes(filter));
     pickerGrid.innerHTML = emojis.map(e => `<div class="picker-emoji" data-emoji="${e}">${e}</div>`).join('');
   }
 
@@ -436,29 +609,25 @@
     ).join('');
   }
 
-  // Suggested combos
+  // Combos
   document.getElementById('combo-grid').innerHTML = COMBOS.map(([a, b]) =>
     `<div class="combo-pill" data-a="${a}" data-b="${b}">${a}${b}</div>`
   ).join('');
 
-  // Theme toggle
-  const themeBtn   = document.getElementById('theme-btn');
-  const themeIcon  = document.getElementById('theme-icon');
-  const themeLabel = document.getElementById('theme-label');
+  // Theme
+  const themeBtn = document.getElementById('theme-btn');
   let isDark = true;
-
   themeBtn.addEventListener('click', () => {
     isDark = !isDark;
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    themeIcon.textContent  = isDark ? '☀️' : '🌙';
-    themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+    document.getElementById('theme-icon').textContent  = isDark ? '☀️' : '🌙';
+    document.getElementById('theme-label').textContent = isDark ? 'Light mode' : 'Dark mode';
   });
 
   // Events
-  slot1El.addEventListener('click', () => openPicker(1));
-  slot2El.addEventListener('click', () => openPicker(2));
-  slot1El.addEventListener('keydown', e => e.key === 'Enter' && openPicker(1));
-  slot2El.addEventListener('keydown', e => e.key === 'Enter' && openPicker(2));
+  slot1El.addEventListener('click', () => openPicker(slot1El));
+  slot2El.addEventListener('click', () => openPicker(slot2El));
+
   document.getElementById('picker-close').addEventListener('click', closePicker);
   overlay.addEventListener('click', e => { if (e.target === overlay) closePicker(); });
 
@@ -473,22 +642,23 @@
     const btn = e.target.closest('.cat-btn');
     if (!btn) return;
     currentCat = btn.dataset.cat;
-    renderCategories(); renderPickerGrid(searchEl.value);
+    renderCats(); renderPickerGrid(searchEl.value);
   });
 
   resultEl.addEventListener('click', () => {
-    const text = slot1El.textContent + slot2El.textContent;
+    const text = getEmoji(slot1El) + getEmoji(slot2El);
     navigator.clipboard.writeText(text).then(() => {
-      resultEl.classList.add('copied');
-      setTimeout(() => resultEl.classList.remove('copied'), 1500);
+      copyHint.textContent = 'Copied!';
+      copyHint.classList.add('flash');
+      setTimeout(() => { copyHint.textContent = 'Tap to copy'; copyHint.classList.remove('flash'); }, 1500);
     });
   });
 
   document.getElementById('combo-grid').addEventListener('click', e => {
     const pill = e.target.closest('.combo-pill');
     if (!pill) return;
-    slot1El.textContent = pill.dataset.a;
-    slot2El.textContent = pill.dataset.b;
+    setEmoji(slot1El, pill.dataset.a);
+    setEmoji(slot2El, pill.dataset.b);
     updateResult();
   });
 
@@ -500,7 +670,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); });
 
   renderHistory();
-  setStatus('Loading Emoji Kitchen data…');
+  setStatus('Loading Emoji Kitchen…');
   loadMeta().then(() => updateResult());
 </script>
 </body>
