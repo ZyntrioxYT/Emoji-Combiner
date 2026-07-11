@@ -18,17 +18,8 @@
       padding: 2rem 1rem;
     }
 
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 0.25rem;
-      letter-spacing: -0.5px;
-    }
-
-    .subtitle {
-      color: #888;
-      font-size: 0.9rem;
-      margin-bottom: 2.5rem;
-    }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; letter-spacing: -0.5px; }
+    .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 2.5rem; }
 
     .combiner {
       display: flex;
@@ -39,268 +30,173 @@
       margin-bottom: 2rem;
     }
 
-    .slot {
+    .slot { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .slot label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+
+    .emoji-input {
+      width: 90px; height: 90px;
+      font-size: 2.5rem; text-align: center;
+      background: #1c1c26; border: 2px solid #2e2e40;
+      border-radius: 16px; color: inherit;
+      cursor: pointer; transition: border-color 0.15s;
+      line-height: 90px; user-select: none;
+    }
+    .emoji-input:hover { border-color: #5555cc; }
+
+    .plus, .equals { font-size: 1.8rem; color: #555; padding-bottom: 1.5rem; }
+    .equals { font-size: 1.5rem; }
+
+    .result-area {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
-    }
-
-    .slot label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #888;
-    }
-
-    .emoji-input {
-      width: 90px;
-      height: 90px;
-      font-size: 2.5rem;
-      text-align: center;
-      background: #1c1c26;
-      border: 2px solid #2e2e40;
-      border-radius: 16px;
-      color: inherit;
-      cursor: pointer;
-      transition: border-color 0.15s;
-      line-height: 90px;
-      user-select: none;
-    }
-
-    .emoji-input:hover { border-color: #5555cc; }
-    .emoji-input.active  { border-color: #7777ff; }
-
-    .plus {
-      font-size: 1.8rem;
-      color: #555;
-      line-height: 1;
-      padding-bottom: 1.5rem;
-    }
-
-    .equals {
-      font-size: 1.5rem;
-      color: #555;
-      padding-bottom: 1.5rem;
+      gap: 0.4rem;
     }
 
     .result-box {
-      width: 90px;
-      height: 90px;
-      font-size: 2.5rem;
-      text-align: center;
+      width: 110px; height: 110px;
       background: linear-gradient(135deg, #1c1c30, #252540);
-      border: 2px solid #3a3a60;
-      border-radius: 16px;
-      line-height: 90px;
-      cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s;
-      position: relative;
+      border: 2px solid #3a3a60; border-radius: 16px;
+      cursor: pointer; transition: transform 0.1s, border-color 0.15s;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
     }
-
     .result-box:hover { border-color: #7777ff; transform: scale(1.04); }
     .result-box.copied::after {
       content: "Copied!";
-      position: absolute;
-      bottom: -1.5rem;
-      left: 50%;
+      position: absolute; bottom: -1.5rem; left: 50%;
       transform: translateX(-50%);
-      font-size: 0.7rem;
-      color: #7777ff;
-      white-space: nowrap;
+      font-size: 0.7rem; color: #7777ff; white-space: nowrap;
     }
 
-    .combos {
-      width: 100%;
-      max-width: 560px;
-      margin-bottom: 2rem;
+    .result-box img { width: 80px; height: 80px; object-fit: contain; }
+    .result-box .fallback-emoji { font-size: 2.2rem; }
+
+    .result-label { font-size: 0.7rem; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+
+    .kitchen-badge {
+      font-size: 0.65rem; color: #7777ff;
+      background: #1a1a30; border: 1px solid #3a3a60;
+      border-radius: 999px; padding: 0.15rem 0.5rem;
+      display: none;
+    }
+    .kitchen-badge.visible { display: inline-block; }
+
+    .loading-spinner {
+      width: 32px; height: 32px;
+      border: 3px solid #2e2e40; border-top-color: #7777ff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .loading-spinner.visible { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .combos { width: 100%; max-width: 560px; margin-bottom: 2rem; }
+    .combos h2, .history h2 {
+      font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 1px; color: #666; margin-bottom: 0.75rem;
     }
 
-    .combos h2 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #666;
-      margin-bottom: 0.75rem;
-    }
-
-    .combo-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .combo-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .combo-pill {
-      background: #1c1c26;
-      border: 1px solid #2e2e40;
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font-size: 1.1rem;
-      cursor: pointer;
+      background: #1c1c26; border: 1px solid #2e2e40;
+      border-radius: 999px; padding: 0.35rem 0.75rem;
+      font-size: 1.1rem; cursor: pointer;
       transition: background 0.12s, border-color 0.12s;
-      display: flex;
-      gap: 0.15rem;
-      align-items: center;
+      display: flex; gap: 0.15rem; align-items: center;
     }
-
-    .combo-pill:hover {
-      background: #25253a;
-      border-color: #5555cc;
-    }
+    .combo-pill:hover { background: #25253a; border-color: #5555cc; }
 
     .picker-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6); z-index: 100;
+      align-items: center; justify-content: center;
     }
-
     .picker-overlay.open { display: flex; }
 
     .picker {
-      background: #1a1a24;
-      border: 1px solid #2e2e40;
-      border-radius: 20px;
-      padding: 1.25rem;
-      width: min(400px, 94vw);
-      max-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      background: #1a1a24; border: 1px solid #2e2e40;
+      border-radius: 20px; padding: 1.25rem;
+      width: min(400px, 94vw); max-height: 80vh;
+      display: flex; flex-direction: column; gap: 0.75rem;
     }
 
-    .picker-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    .picker-header { display: flex; align-items: center; justify-content: space-between; }
     .picker-header span { font-size: 0.85rem; color: #888; }
-
     .picker-close {
-      background: none;
-      border: none;
-      color: #888;
-      font-size: 1.2rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 0.25rem;
+      background: none; border: none; color: #888;
+      font-size: 1.2rem; cursor: pointer; padding: 0.25rem;
     }
 
     .picker-search {
-      background: #111118;
-      border: 1px solid #2e2e40;
-      border-radius: 10px;
-      color: inherit;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.9rem;
-      width: 100%;
+      background: #111118; border: 1px solid #2e2e40;
+      border-radius: 10px; color: inherit;
+      padding: 0.5rem 0.75rem; font-size: 0.9rem; width: 100%;
     }
-
     .picker-search:focus { outline: none; border-color: #5555cc; }
 
-    .picker-categories {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
+    .picker-categories { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .cat-btn {
-      background: #111118;
-      border: 1px solid #2e2e40;
-      border-radius: 8px;
-      color: #aaa;
-      font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
-      cursor: pointer;
-      transition: background 0.1s;
+      background: #111118; border: 1px solid #2e2e40;
+      border-radius: 8px; color: #aaa; font-size: 0.75rem;
+      padding: 0.25rem 0.6rem; cursor: pointer; transition: background 0.1s;
     }
-
     .cat-btn:hover, .cat-btn.active { background: #25253a; border-color: #5555cc; color: #fff; }
 
     .picker-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, 44px);
-      gap: 4px;
-      overflow-y: auto;
-      flex: 1;
+      display: grid; grid-template-columns: repeat(auto-fill, 44px);
+      gap: 4px; overflow-y: auto; flex: 1;
     }
-
     .picker-emoji {
-      width: 44px;
-      height: 44px;
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.1s;
+      width: 44px; height: 44px; font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; cursor: pointer; transition: background 0.1s;
     }
-
     .picker-emoji:hover { background: #25253a; }
 
-    .history {
-      width: 100%;
-      max-width: 560px;
-    }
-
-    .history h2 {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #666;
-      margin-bottom: 0.75rem;
-    }
-
-    .history-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
+    .history { width: 100%; max-width: 560px; }
+    .history-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .history-item {
-      background: #1c1c26;
-      border: 1px solid #2e2e40;
-      border-radius: 10px;
-      padding: 0.4rem 0.6rem;
-      font-size: 1.3rem;
-      cursor: pointer;
-      transition: background 0.12s;
-      display: flex;
-      align-items: center;
-      gap: 0.1rem;
+      background: #1c1c26; border: 1px solid #2e2e40;
+      border-radius: 10px; padding: 0.4rem 0.6rem;
+      font-size: 1.3rem; cursor: pointer; transition: background 0.12s;
     }
-
     .history-item:hover { background: #25253a; }
+
+    .status-bar {
+      font-size: 0.75rem; color: #555; margin-bottom: 1rem; height: 1em;
+    }
   </style>
 </head>
 <body>
 
 <h1>Emoji Combiner</h1>
-<p class="subtitle">Pick two emojis and smash them together</p>
+<p class="subtitle">Powered by Emoji Kitchen — real AI-generated mashups</p>
+<p class="status-bar" id="status-bar">Loading emoji data…</p>
 
 <div class="combiner">
   <div class="slot">
     <label>First</label>
     <div class="emoji-input" id="slot1" tabindex="0">😀</div>
   </div>
-
   <div class="plus">+</div>
-
   <div class="slot">
     <label>Second</label>
-    <div class="emoji-input" id="slot2" tabindex="0">🌟</div>
+    <div class="emoji-input" id="slot2" tabindex="0">🔥</div>
   </div>
-
   <div class="equals">=</div>
-
   <div class="slot">
     <label>Result</label>
-    <div class="result-box" id="result" title="Click to copy">😀🌟</div>
+    <div class="result-area">
+      <div class="result-box" id="result" title="Click to copy">
+        <div class="loading-spinner" id="spinner"></div>
+        <img id="kitchen-img" src="" alt="" style="display:none" />
+        <span class="fallback-emoji" id="fallback-emoji">😀🔥</span>
+      </div>
+      <span class="kitchen-badge" id="kitchen-badge">✨ Emoji Kitchen</span>
+    </div>
   </div>
 </div>
 
@@ -314,7 +210,6 @@
   <div class="history-grid" id="history-grid"></div>
 </div>
 
-<!-- Emoji Picker Overlay -->
 <div class="picker-overlay" id="picker-overlay">
   <div class="picker">
     <div class="picker-header">
@@ -329,13 +224,13 @@
 
 <script>
   const EMOJI_DATA = {
-    "Smileys": ["😀","😁","😂","🤣","😃","😄","😅","😆","😉","😊","😋","😎","😍","🥰","😘","😗","😙","😚","🙂","🤗","🤩","🤔","🤨","😐","😑","😶","🙄","😏","😣","😥","😮","🤐","😯","😪","😫","🥱","😴","😌","😛","😜","😝","🤤","😒","😓","😔","😕","🙃","🤑","😲","☹️","🙁","😖","😞","😟","😤","😢","😭","😦","😧","😨","😩","🤯","😬","😰","😱","🥵","🥶","😳","🤪","😵","🤠","🥳","🤡","🤥","🤫","🤭","🧐","🤓"],
-    "Animals": ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🙈","🙉","🙊","🐔","🐧","🐦","🐤","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🐛","🦋","🐌","🐞","🐜","🦟","🦗","🕷️","🦂","🐢","🦎","🐍","🦕","🦖","🦑","🐙","🦐","🦀","🐡","🐠","🐟","🐬","🐳","🦈","🐊","🐅","🐆","🦓","🦍","🐘","🦏","🦛","🦒","🦘","🐃","🐂","🐄","🐎","🐖","🐏","🦙","🐐","🦌","🐕","🐩","🦮","🐈","🐓","🦃","🦚","🦜","🐇","🦝","🦨","🦡","🦫","🦦","🦥","🐁","🐀","🐿️","🦔"],
-    "Food": ["🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🍆","🥑","🥦","🥬","🥒","🌶️","🌽","🥕","🧄","🧅","🥔","🍠","🥐","🍞","🥖","🥨","🧀","🥚","🍳","🧈","🥞","🧇","🥓","🥩","🍗","🍖","🌭","🍔","🍟","🍕","🌮","🌯","🧆","🥚","🍜","🍝","🍛","🍣","🍱","🥟","🍤","🍙","🍚","🍘","🍥","🥮","🍢","🧁","🍰","🎂","🍮","🍭","🍬","🍫","🍿","🍩","🍪","🌰","🥜","🍯","🧃","🥤","🍵","☕","🍺","🍻","🥂","🍷","🥃","🍸","🍹"],
-    "Nature": ["🌸","🌺","🌻","🌹","🌷","💐","🌱","🌿","☘️","🍀","🎋","🍃","🍂","🍁","🍄","🌾","💧","🌊","🔥","🌈","⚡","❄️","🌙","☀️","🌤️","⛅","🌦️","🌧️","⛈️","🌩️","🌨️","🌪️","🌫️","🌬️","🌀","🌈","☂️","⛱️","⚡","🌋","🏔️","⛰️","🗻","🌁","🏝️","🏜️","🏕️","🌄","🌅","🌃","🌆","🌇","🌉","🌌","🌠"],
-    "Activities": ["⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🎱","🏓","🏸","🥊","🥋","🎯","🎳","🏒","🏑","🏏","⛳","🏹","🎣","🏊","🏄","🚣","🏋️","🚴","🏇","🤸","🤺","⛷️","🏂","🏌️","🏄","🚵","🎿","🛷","🥌","🛹","🎪","🎭","🎨","🎬","🎤","🎧","🎼","🎹","🥁","🎷","🎺","🎸","🎮","🕹️","🎲","♟️","🎭","🃏","🀄","🎴"],
-    "Objects": ["💡","🔦","🕯️","💰","💳","💎","⚖️","🔧","🔨","⚙️","🔩","🧲","🔫","💣","🔪","🗡️","🛡️","🚪","📱","💻","🖥️","⌨️","🖱️","🖨️","📷","📸","📹","🎥","📡","📺","📻","🧭","⏰","⌚","📡","🔋","🔌","💡","🔦","🕯️","🪔","🧱","🪑","🚽","🪒","🧴","🧹","🧺","🧻","🪣","🧼","🪥","🧽","🛒","🚪","🛏️","🪞","🪟","🚿","🛁","🪤","🧸","🛍️","🎁","🎀","🎊","🎉","🎈","🎏","🎎","🎑"],
-    "Symbols": ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","☮️","✝️","☪️","🕉️","☯️","☦️","🛐","⛎","♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓","🔯","🔱","⚜️","🔰","✅","❌","❎","⭕","🚫","💯","‼️","⁉️","❓","❔","❕","❗","🔅","🔆","💤","🔕","🔇","📵","🔞","⛔","🚳","🚭","🚯","🚱","🚷","📴","🔐","🔒","🔓","🔝","🔛","🔜","🔚","⏫","⏬","⏩","⏪","⏭️","⏮️","🔀","🔁","🔂","▶️","⏸️","⏹️","⏺️","🔊","📢","📣","🔔","🛎️","🎵","🎶","🎼","🎙️"],
+    "Smileys": ["😀","😁","😂","🤣","😃","😄","😅","😆","😉","😊","😋","😎","😍","🥰","😘","😗","😙","😚","🙂","🤗","🤩","🤔","🤨","😐","😑","😶","🙄","😏","😣","😥","😮","🤐","😯","😪","😫","🥱","😴","😌","😛","😜","😝","🤤","😒","😓","😔","😕","🙃","🤑","😲","🙁","😖","😞","😟","😤","😢","😭","😦","😧","😨","😩","🤯","😬","😰","😱","🥵","🥶","😳","🤪","😵","🤠","🥳","🤡","🤥","🤫","🤭","🧐","🤓"],
+    "Animals": ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🙈","🙉","🙊","🐔","🐧","🐦","🐤","🦆","🦅","🦉","🦇","🐺","🐗","🐴","🦄","🐝","🐛","🦋","🐌","🐞","🐜","🐢","🦎","🐍","🦕","🦖","🐙","🦀","🐡","🐠","🐟","🐬","🐳","🦈","🐊","🐅","🐆","🦓","🦍","🐘","🦒","🐃","🐂","🐄","🐎","🐖","🐏","🐕","🐈","🐓","🦃","🦚","🦜","🐇","🦝","🦦","🦥","🐁","🐀","🦔"],
+    "Food": ["🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🍆","🥑","🥦","🥬","🥒","🌶️","🌽","🥕","🧄","🧅","🥔","🍠","🥐","🍞","🥖","🥨","🧀","🥚","🍳","🧈","🥞","🧇","🥓","🥩","🍗","🍖","🌭","🍔","🍟","🍕","🌮","🌯","🧆","🍜","🍝","🍛","🍣","🍱","🥟","🍤","🍙","🍚","🍘","🥮","🧁","🍰","🎂","🍮","🍭","🍬","🍫","🍿","🍩","🍪","🌰","🥜","🍯","🧃","🥤","🍵","☕","🍺","🍻","🥂","🍷","🥃","🍸","🍹"],
+    "Nature": ["🌸","🌺","🌻","🌹","🌷","💐","🌱","🌿","☘️","🍀","🎋","🍃","🍂","🍁","🍄","🌾","💧","🌊","🔥","🌈","⚡","❄️","🌙","☀️","🌤️","⛅","🌦️","🌧️","⛈️","🌩️","🌨️","🌪️","🌫️","🌬️","🌀","☂️","🌋","🏔️","⛰️","🗻","🌁","🏝️","🏜️","🏕️","🌄","🌅","🌃","🌆","🌇","🌉","🌌","🌠"],
+    "Activities": ["⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🎱","🏓","🏸","🥊","🥋","🎯","🎳","⛳","🎣","🏊","🏄","🚣","🏋️","🚴","🤸","⛷️","🏂","🎿","🛷","🛹","🎪","🎭","🎨","🎬","🎤","🎧","🎼","🎹","🥁","🎷","🎺","🎸","🎮","🕹️","🎲","♟️","🃏","🎴"],
+    "Objects": ["💡","🔦","🕯️","💰","💳","💎","⚖️","🔧","🔨","⚙️","🔩","🧲","🔪","🛡️","🚪","📱","💻","🖥️","⌨️","🖱️","📷","📸","📹","🎥","📡","📺","📻","🧭","⏰","⌚","🔋","🔌","🧱","🚽","🧴","🧹","🧺","🧻","🧼","🧸","🛍️","🎁","🎀","🎊","🎉","🎈","🎏","🎎","🎑"],
+    "Symbols": ["❤️","🧡","💛","💚","💙","💜","🖤","🤍","🤎","💔","❣️","💕","💞","💓","💗","💖","💘","💝","💟","☮️","✝️","☪️","🕉️","☯️","☦️","🔯","🔱","⚜️","🔰","✅","❌","⭕","🚫","💯","‼️","⁉️","❓","❗","💤","🔔","🎵","🎶","🎼","♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"],
   };
 
   const COMBOS = [
@@ -344,138 +239,199 @@
     ["🦄","✨"],["🐙","🌊"],["🦅","⛰️"],["🐻","🍯"],["🌺","💧"],["🧠","💡"],
   ];
 
+  // --- Emoji Kitchen ---
+  let kitchenMeta = null;
+
+  function toKitchenKey(emoji) {
+    const cps = [];
+    for (const ch of emoji) {
+      const cp = ch.codePointAt(0);
+      if (cp !== 0xFE0F && cp !== 0x200D) cps.push(cp.toString(16));
+    }
+    return cps.join('-');
+  }
+
+  function kitchenUrl(key1, key2, date) {
+    return `https://www.gstatic.com/android/keyboard/emojikitchen/${date}/u${key1}/u${key1}_u${key2}.png`;
+  }
+
+  async function loadMeta() {
+    try {
+      const r = await fetch('https://raw.githubusercontent.com/xsalazar/emoji-kitchen/main/app/metadata.json');
+      kitchenMeta = await r.json();
+      setStatus('');
+    } catch {
+      setStatus('Emoji Kitchen unavailable — showing text combos');
+    }
+  }
+
+  function lookupKitchen(e1, e2) {
+    if (!kitchenMeta) return null;
+    const k1 = toKitchenKey(e1), k2 = toKitchenKey(e2);
+    const entry = kitchenMeta[k1]?.[k2] || kitchenMeta[k2]?.[k1];
+    if (!entry || !entry.length) return null;
+    // entry is an array of {leftEmoji, rightEmoji, date} objects or just dates
+    // xsalazar metadata format: { "1f600": { "1f525": [{ date, leftEmoji, rightEmoji }] } }
+    const item = entry[0];
+    const date = item.date || item;
+    const [left, right] = (kitchenMeta[k1]?.[k2]) ? [k1, k2] : [k2, k1];
+    return kitchenUrl(left, right, date);
+  }
+
+  // --- UI state ---
   let activeSlot = null;
+  let history = JSON.parse(localStorage.getItem('emojiHistory') || '[]');
 
-  const slot1El   = document.getElementById("slot1");
-  const slot2El   = document.getElementById("slot2");
-  const resultEl  = document.getElementById("result");
-  const overlay   = document.getElementById("picker-overlay");
-  const pickerGrid = document.getElementById("picker-grid");
-  const searchEl  = document.getElementById("picker-search");
-  const catsEl    = document.getElementById("picker-categories");
-  const labelEl   = document.getElementById("picker-label");
+  const slot1El    = document.getElementById('slot1');
+  const slot2El    = document.getElementById('slot2');
+  const resultEl   = document.getElementById('result');
+  const imgEl      = document.getElementById('kitchen-img');
+  const fallbackEl = document.getElementById('fallback-emoji');
+  const spinnerEl  = document.getElementById('spinner');
+  const badgeEl    = document.getElementById('kitchen-badge');
+  const overlay    = document.getElementById('picker-overlay');
+  const pickerGrid = document.getElementById('picker-grid');
+  const searchEl   = document.getElementById('picker-search');
+  const catsEl     = document.getElementById('picker-categories');
+  const labelEl    = document.getElementById('picker-label');
 
-  let currentCat = "All";
-  let history = JSON.parse(localStorage.getItem("emojiHistory") || "[]");
+  let currentCat = 'All';
 
-  function updateResult() {
-    const combined = slot1El.textContent + slot2El.textContent;
-    resultEl.textContent = combined;
-    addToHistory(combined);
+  function setStatus(msg) {
+    document.getElementById('status-bar').textContent = msg;
+  }
+
+  function showSpinner(on) {
+    spinnerEl.classList.toggle('visible', on);
+    if (on) { imgEl.style.display = 'none'; fallbackEl.style.display = 'none'; }
+  }
+
+  async function updateResult() {
+    const e1 = slot1El.textContent, e2 = slot2El.textContent;
+    showSpinner(true);
+
+    const url = lookupKitchen(e1, e2);
+    if (url) {
+      await new Promise(resolve => {
+        imgEl.onload  = () => { imgEl.style.display = 'block'; fallbackEl.style.display = 'none'; badgeEl.classList.add('visible'); resolve(); };
+        imgEl.onerror = () => { imgEl.style.display = 'none'; fallbackEl.style.display = 'block'; fallbackEl.textContent = e1 + e2; badgeEl.classList.remove('visible'); resolve(); };
+        imgEl.src = url;
+      });
+    } else {
+      imgEl.style.display = 'none';
+      fallbackEl.style.display = 'block';
+      fallbackEl.textContent = e1 + e2;
+      badgeEl.classList.remove('visible');
+    }
+
+    showSpinner(false);
+    addToHistory(e1 + e2);
     renderHistory();
   }
 
   function openPicker(slot) {
     activeSlot = slot;
-    labelEl.textContent = slot === 1 ? "Choose first emoji" : "Choose second emoji";
-    searchEl.value = "";
-    currentCat = "All";
+    labelEl.textContent = slot === 1 ? 'Choose first emoji' : 'Choose second emoji';
+    searchEl.value = '';
+    currentCat = 'All';
     renderCategories();
-    renderPickerGrid("");
-    overlay.classList.add("open");
+    renderPickerGrid('');
+    overlay.classList.add('open');
     searchEl.focus();
   }
 
-  function closePicker() {
-    overlay.classList.remove("open");
-    activeSlot = null;
-  }
+  function closePicker() { overlay.classList.remove('open'); activeSlot = null; }
 
   function pickEmoji(emoji) {
     if (activeSlot === 1) slot1El.textContent = emoji;
     else                  slot2El.textContent = emoji;
-    updateResult();
     closePicker();
+    updateResult();
   }
 
   function renderCategories() {
-    const cats = ["All", ...Object.keys(EMOJI_DATA)];
+    const cats = ['All', ...Object.keys(EMOJI_DATA)];
     catsEl.innerHTML = cats.map(c =>
-      `<button class="cat-btn${c === currentCat ? " active" : ""}" data-cat="${c}">${c}</button>`
-    ).join("");
+      `<button class="cat-btn${c === currentCat ? ' active' : ''}" data-cat="${c}">${c}</button>`
+    ).join('');
   }
 
   function renderPickerGrid(filter) {
-    let emojis = currentCat === "All"
-      ? Object.values(EMOJI_DATA).flat()
-      : EMOJI_DATA[currentCat] || [];
+    let emojis = currentCat === 'All' ? Object.values(EMOJI_DATA).flat() : (EMOJI_DATA[currentCat] || []);
     if (filter) emojis = emojis.filter(e => e.includes(filter));
-    pickerGrid.innerHTML = emojis
-      .map(e => `<div class="picker-emoji" data-emoji="${e}">${e}</div>`)
-      .join("");
+    pickerGrid.innerHTML = emojis.map(e => `<div class="picker-emoji" data-emoji="${e}">${e}</div>`).join('');
   }
 
   function addToHistory(combo) {
     if (history[0] === combo) return;
     history = [combo, ...history.filter(c => c !== combo)].slice(0, 20);
-    localStorage.setItem("emojiHistory", JSON.stringify(history));
+    localStorage.setItem('emojiHistory', JSON.stringify(history));
   }
 
   function renderHistory() {
-    const sec = document.getElementById("history-section");
-    const grid = document.getElementById("history-grid");
-    if (!history.length) { sec.style.display = "none"; return; }
-    sec.style.display = "block";
+    const sec = document.getElementById('history-section');
+    const grid = document.getElementById('history-grid');
+    if (!history.length) { sec.style.display = 'none'; return; }
+    sec.style.display = 'block';
     grid.innerHTML = history.map(c =>
       `<div class="history-item" title="Click to copy" data-combo="${c}">${c}</div>`
-    ).join("");
+    ).join('');
   }
 
   // Suggested combos
-  document.getElementById("combo-grid").innerHTML = COMBOS.map(([a,b]) =>
+  document.getElementById('combo-grid').innerHTML = COMBOS.map(([a, b]) =>
     `<div class="combo-pill" data-a="${a}" data-b="${b}">${a}${b}</div>`
-  ).join("");
+  ).join('');
 
   // Events
-  slot1El.addEventListener("click", () => openPicker(1));
-  slot2El.addEventListener("click", () => openPicker(2));
-  slot1El.addEventListener("keydown", e => e.key === "Enter" && openPicker(1));
-  slot2El.addEventListener("keydown", e => e.key === "Enter" && openPicker(2));
+  slot1El.addEventListener('click', () => openPicker(1));
+  slot2El.addEventListener('click', () => openPicker(2));
+  slot1El.addEventListener('keydown', e => e.key === 'Enter' && openPicker(1));
+  slot2El.addEventListener('keydown', e => e.key === 'Enter' && openPicker(2));
 
-  document.getElementById("picker-close").addEventListener("click", closePicker);
-  overlay.addEventListener("click", e => { if (e.target === overlay) closePicker(); });
+  document.getElementById('picker-close').addEventListener('click', closePicker);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closePicker(); });
 
-  pickerGrid.addEventListener("click", e => {
-    const emoji = e.target.closest(".picker-emoji")?.dataset.emoji;
+  pickerGrid.addEventListener('click', e => {
+    const emoji = e.target.closest('.picker-emoji')?.dataset.emoji;
     if (emoji) pickEmoji(emoji);
   });
 
-  searchEl.addEventListener("input", e => renderPickerGrid(e.target.value));
+  searchEl.addEventListener('input', e => renderPickerGrid(e.target.value));
 
-  catsEl.addEventListener("click", e => {
-    const btn = e.target.closest(".cat-btn");
+  catsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.cat-btn');
     if (!btn) return;
     currentCat = btn.dataset.cat;
     renderCategories();
     renderPickerGrid(searchEl.value);
   });
 
-  resultEl.addEventListener("click", () => {
-    navigator.clipboard.writeText(resultEl.textContent).then(() => {
-      resultEl.classList.add("copied");
-      setTimeout(() => resultEl.classList.remove("copied"), 1500);
+  resultEl.addEventListener('click', () => {
+    const text = imgEl.style.display !== 'none' ? (slot1El.textContent + slot2El.textContent) : fallbackEl.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      resultEl.classList.add('copied');
+      setTimeout(() => resultEl.classList.remove('copied'), 1500);
     });
   });
 
-  document.getElementById("combo-grid").addEventListener("click", e => {
-    const pill = e.target.closest(".combo-pill");
+  document.getElementById('combo-grid').addEventListener('click', e => {
+    const pill = e.target.closest('.combo-pill');
     if (!pill) return;
     slot1El.textContent = pill.dataset.a;
     slot2El.textContent = pill.dataset.b;
     updateResult();
   });
 
-  document.getElementById("history-grid").addEventListener("click", e => {
-    const item = e.target.closest(".history-item");
-    if (!item) return;
-    navigator.clipboard.writeText(item.dataset.combo);
+  document.getElementById('history-grid').addEventListener('click', e => {
+    const item = e.target.closest('.history-item');
+    if (item) navigator.clipboard.writeText(item.dataset.combo);
   });
 
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") closePicker();
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); });
 
   renderHistory();
+  loadMeta().then(() => updateResult());
 </script>
 </body>
 </html>
